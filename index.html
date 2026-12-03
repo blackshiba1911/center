@@ -183,6 +183,12 @@
       }
     }
 
+  .icon-box img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body>
@@ -230,14 +236,14 @@
         description: "整合勞保、國保、退撫制度與醫療長照預備金之多階段試算。",
         url: "https://blackshiba1911.github.io/retirement-calculator/",
         badge: "退休規劃",
-        icon: "trending"
+        icon: "1icon.png"
       },
       {
         title: "財務工程計算機",
         description: "個人化資金配置，找出你的幸福數字。",
         url: "https://blackshiba1911.github.io/financial-engineering/",
         badge: "財務分析",
-        icon: "coins"
+        icon: "3icon.png"
       },
       {
         title: "稅源預留與資產配置試算",
@@ -258,7 +264,7 @@
         description: "快速試算個人綜合所得稅額，輕鬆掌握節稅空間。",
         url: "https://blackshiba1911.github.io/income-tax/",
         badge: "稅務規劃",
-        icon: "briefcase"
+        icon: "2icon.png"
       },
       {
         title: "財政部稅務入口網",
@@ -283,7 +289,7 @@
       }
 
     ];
-    //
+    // 負責將上方清單生成為網頁卡片的渲染程式（支援 PNG 圖片與 SVG 圖示混用）
     const grid = document.getElementById('portal-grid');
     projects.forEach(item => {
       const card = document.createElement('a');
@@ -291,10 +297,16 @@
       card.href = item.url;
       card.target = '_blank';
       card.rel = 'noopener noreferrer';
+
+      const isImage = /\.(png|jpe?g|webp|svg)$/i.test(item.icon) || item.icon.startsWith('http');
+      const iconHTML = isImage 
+        ? `<img src="${item.icon}" alt="${item.title}">` 
+        : (icons[item.icon] || icons.chart);
+
       card.innerHTML = `
         <div>
           <div class="card-top">
-            <div class="icon-box">${icons[item.icon] || icons.chart}</div>
+            <div class="icon-box">${iconHTML}</div>
             <span class="badge">${item.badge}</span>
           </div>
           <h2>${item.title}</h2>
